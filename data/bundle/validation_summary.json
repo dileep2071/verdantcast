@@ -1,0 +1,25 @@
+{
+  "dataset": "crop_disease_synthetic.csv",
+  "rows": 1250,
+  "columns": 14,
+  "synthetic": true,
+  "seed": 7591,
+  "target": "disease_outbreak",
+  "target_distribution": {
+    "0": 603,
+    "1": 647
+  },
+  "missing_values_per_feature": {
+    "temperature_c": 17,
+    "relative_humidity_pct": 13,
+    "leaf_wetness_hours": 14,
+    "rainfall_mm_7d": 12,
+    "ndvi": 15,
+    "leaf_area_index": 15,
+    "soil_moisture_pct": 13,
+    "wind_speed_kmh": 19,
+    "solar_radiation_w_m2": 15,
+    "plant_health_score": 14
+  },
+  "notice": "Synthetic educational data. No real people, utility customers, patients, water samples or payment accounts are represented."
+}

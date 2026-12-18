@@ -1,0 +1,15 @@
+column,role,type,unit,description,synthetic_range
+temperature_c,input feature,numeric,°C,Average canopy-level air temperature.,12 to 43
+relative_humidity_pct,input feature,numeric,%,Humidity around the crop canopy.,25 to 100
+leaf_wetness_hours,input feature,numeric,hours,Duration of moisture on leaf surfaces.,0 to 24
+rainfall_mm_7d,input feature,numeric,mm,Accumulated rainfall over the past week.,0 to 240
+ndvi,input feature,numeric,index,Normalized vegetation vigor indicator.,0.1 to 0.95
+leaf_area_index,input feature,numeric,index,Leaf surface area relative to ground area.,0.2 to 7
+soil_moisture_pct,input feature,numeric,%,Simulated root-zone moisture.,5 to 95
+wind_speed_kmh,input feature,numeric,km/h,Wind affecting spore dispersal.,0 to 70
+solar_radiation_w_m2,input feature,numeric,W/m²,Solar energy reaching the crop.,50 to 1100
+plant_health_score,input feature,numeric,score,Composite synthetic visual-health indicator.,0 to 100
+disease_outbreak,target label,binary,risk class,Synthetic crop-disease outbreak label.,generated
+record_id,metadata,text,,Synthetic row identifier,generated
+observed_at,metadata,text,,Synthetic hourly timestamp,generated
+zone,metadata,text,,Synthetic zone metadata,generated

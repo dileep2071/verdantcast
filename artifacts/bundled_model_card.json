@@ -1,0 +1,121 @@
+{
+  "project": "Deep Learning-Based Prediction of Crop Disease Outbreaks Using Weather Patterns and Plant Health Indicators",
+  "project_slug": "crop_disease",
+  "algorithm": "Deep feedforward neural network \u00b7 96\u201348\u201324",
+  "task": "classification",
+  "deep_feedforward_network": true,
+  "features": [
+    "temperature_c",
+    "relative_humidity_pct",
+    "leaf_wetness_hours",
+    "rainfall_mm_7d",
+    "ndvi",
+    "leaf_area_index",
+    "soil_moisture_pct",
+    "wind_speed_kmh",
+    "solar_radiation_w_m2",
+    "plant_health_score"
+  ],
+  "target": "disease_outbreak",
+  "engineering": [
+    {
+      "name": "wetness_humidity_index",
+      "op": "multiply",
+      "left": 2,
+      "right": 1
+    },
+    {
+      "name": "radiation_ndvi_ratio",
+      "op": "ratio",
+      "left": 8,
+      "right": 4
+    },
+    {
+      "name": "health_moisture_balance",
+      "op": "subtract",
+      "left": 9,
+      "right": 6
+    }
+  ],
+  "dataset_sha256": "b927cd57ada553fa5919524129147501aa0f5b34b0d585d0a623147dd65aa13d",
+  "dataset_rows": 1250,
+  "training_rows": 1250,
+  "metrics": {
+    "accuracy": 0.8618181818181818,
+    "precision_weighted": 0.8619934933920279,
+    "recall_weighted": 0.8618181818181818,
+    "f1_weighted": 0.8617229547382219,
+    "confusion_matrix": [
+      [
+        112,
+        21
+      ],
+      [
+        17,
+        125
+      ]
+    ],
+    "class_labels": [
+      "0",
+      "1"
+    ],
+    "roc_auc": 0.9297363126125172,
+    "cv_mean": 0.8450888295249065,
+    "cv_std": 0.008804316014134088,
+    "train_rows": 975,
+    "test_rows": 275,
+    "dataset_rows": 1250,
+    "engineered_columns": 13,
+    "missing_report": {
+      "temperature_c": 17,
+      "relative_humidity_pct": 13,
+      "leaf_wetness_hours": 14,
+      "rainfall_mm_7d": 12,
+      "ndvi": 15,
+      "leaf_area_index": 15,
+      "soil_moisture_pct": 13,
+      "wind_speed_kmh": 19,
+      "solar_radiation_w_m2": 15,
+      "plant_health_score": 14
+    }
+  },
+  "prediction": {
+    "raw": 1,
+    "label": "Outbreak likely",
+    "class": "1",
+    "probabilities": [
+      {
+        "class": "0",
+        "label": "Lower outbreak pattern",
+        "probability": 0.011822967388031902
+      },
+      {
+        "class": "1",
+        "label": "Outbreak likely",
+        "probability": 0.9881770326119681
+      }
+    ],
+    "confidence": 0.9881770326119681
+  },
+  "input_values": {
+    "temperature_c": 31,
+    "relative_humidity_pct": 88,
+    "leaf_wetness_hours": 15,
+    "rainfall_mm_7d": 155,
+    "ndvi": 0.48,
+    "leaf_area_index": 2.1,
+    "soil_moisture_pct": 72,
+    "wind_speed_kmh": 38,
+    "solar_radiation_w_m2": 420,
+    "plant_health_score": 38
+  },
+  "synthetic_data": true,
+  "created_at": "2026-12-18T11:31:47.091901+00:00",
+  "libraries": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1"
+  },
+  "limitations": "Synthetic agronomic demonstration only. Not a plant-pathology diagnosis or spray recommendation; confirm real outbreaks with a qualified agronomist and laboratory analysis."
+}

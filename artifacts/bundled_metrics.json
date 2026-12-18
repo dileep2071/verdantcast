@@ -1,0 +1,39 @@
+{
+  "accuracy": 0.8618181818181818,
+  "precision_weighted": 0.8619934933920279,
+  "recall_weighted": 0.8618181818181818,
+  "f1_weighted": 0.8617229547382219,
+  "confusion_matrix": [
+    [
+      112,
+      21
+    ],
+    [
+      17,
+      125
+    ]
+  ],
+  "class_labels": [
+    "0",
+    "1"
+  ],
+  "roc_auc": 0.9297363126125172,
+  "cv_mean": 0.8450888295249065,
+  "cv_std": 0.008804316014134088,
+  "train_rows": 975,
+  "test_rows": 275,
+  "dataset_rows": 1250,
+  "engineered_columns": 13,
+  "missing_report": {
+    "temperature_c": 17,
+    "relative_humidity_pct": 13,
+    "leaf_wetness_hours": 14,
+    "rainfall_mm_7d": 12,
+    "ndvi": 15,
+    "leaf_area_index": 15,
+    "soil_moisture_pct": 13,
+    "wind_speed_kmh": 19,
+    "solar_radiation_w_m2": 15,
+    "plant_health_score": 14
+  }
+}

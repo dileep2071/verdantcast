@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon with context %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block content %}<section class="error-page"><div class="error-code">{{ code }}</div><div class="error-icon">{{ icon('close', 38) }}</div><p class="eyebrow">LOCAL SERVER MESSAGE</p><h1>Let's get you back on track.</h1><p>{{ message }}</p><div><a class="button button-primary" href="{{ url_for('home') }}">Back to overview</a><a class="button button-ghost" href="{{ url_for('studio') }}">Open upload studio</a></div></section>{% endblock %}

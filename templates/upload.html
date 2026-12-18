@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon with context %}
+{% block title %}Upload studio{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero"><div><p class="eyebrow">STUDIO / STEP 01</p><h1>Open your data vault.</h1><p>Upload the project-specific ZIP or your own CSV. The server reads the schema locally and turns it into ten intelligent dropdowns.</p></div><div class="page-hero-icon">{{ icon('upload', 42) }}</div></section>
+<div class="studio-grid">
+  <section class="panel upload-panel">
+    <div class="panel-heading"><span class="step-badge">01</span><div><h2>Choose a dataset</h2><p>CSV or ZIP · maximum 30 MB upload · up to 6,000 rows</p></div></div>
+    <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="upload-form" data-upload-form>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="drop-zone" data-drop-zone for="dataset_file"><input id="dataset_file" type="file" name="dataset_file" accept=".csv,.zip" required><span class="drop-icon">{{ icon('upload', 34) }}</span><strong>Drop your dataset here</strong><span>or click to browse your computer</span><small data-file-name>No file selected · .csv / .zip</small></label>
+      <button class="button button-primary button-wide" type="submit">Secure upload & build dropdowns {{ icon('arrow', 17) }}</button>
+    </form>
+    <div class="or-divider"><span>OR START WITH THE INCLUDED LAB DATA</span></div>
+    <form method="post" action="{{ url_for('upload') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="use_bundled" value="1"><button class="button button-secondary button-wide" type="submit">{{ icon('database', 18) }} Use bundled synthetic dataset</button></form>
+    <a class="text-link download-link" href="{{ url_for('download_bundled') }}">{{ icon('download', 16) }} Download {{ config.dataset_zip }} first</a>
+  </section>
+  <aside class="panel dataset-panel"><div class="panel-heading"><span class="step-badge">i</span><div><h2>Included lab dataset</h2><p>Specific to this project, not a generic placeholder.</p></div></div><div class="dataset-stat-grid"><div><strong>{{ summary.rows }}</strong><span>rows</span></div><div><strong>10</strong><span>default features</span></div><div><strong>{{ config.target.kind }}</strong><span>target type</span></div></div><dl class="dataset-facts"><div><dt>File</dt><dd>{{ config.dataset_file }}</dd></div><div><dt>Target</dt><dd>{{ config.target.name }}</dd></div><div><dt>Generator seed</dt><dd>{{ config.seed }}</dd></div><div><dt>Data class</dt><dd class="warning-text">Synthetic / educational</dd></div></dl><p class="panel-note">{{ config.disclaimer }}</p></aside>
+</div>
+<section class="section upload-requirements"><div class="section-heading"><div><p class="eyebrow">BEFORE YOU UPLOAD</p><h2>Your file needs a clear shape.</h2></div></div><div class="requirement-grid"><article><span>01</span><h3>At least 11 columns</h3><p>Ten input columns plus one target. Extra metadata columns are welcome.</p></article><article><span>02</span><h3>At least 40 rows</h3><p>Training validation requires 80 usable rows; class projects need 8 examples per class.</p></article><article><span>03</span><h3>Safe data files</h3><p>ZIP files may contain CSV, JSON, TXT, MD, PNG and JPEG files—not scripts or executables.</p></article><article><span>04</span><h3>Your own schema</h3><p>Renamed numeric or categorical columns are detected automatically and appear in the dropdowns.</p></article></div></section>
+{% endblock %}

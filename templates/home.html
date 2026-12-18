@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon with context %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<section class="hero hero-{{ config.layout }}">
+  <div class="hero-copy reveal">
+    <div class="status-pill"><span class="status-dot"></span> LOCAL INTELLIGENCE / PROJECT {{ '%02d'|format(config.index) }}</div>
+    <p class="eyebrow">{{ config.domain }} · Synthetic sensor laboratory</p>
+    <h1>{{ config.title }}</h1>
+    <p class="hero-tagline">{{ config.tagline }}</p>
+    <p class="hero-description">Upload a dataset, map ten signals, train a real model on your laptop and leave with a prediction, evaluation metrics and a polished PDF—without sending data to the cloud.</p>
+    <div class="hero-actions"><a class="button button-primary" href="{{ url_for('studio') }}">Launch the studio {{ icon('arrow', 18) }}</a><a class="button button-ghost" href="{{ url_for('download_bundled') }}">{{ icon('download', 17) }} Dataset ZIP</a></div>
+    <div class="hero-proof"><span>{{ icon('check', 15) }} Real training</span><span>{{ icon('check', 15) }} Local SQLite</span><span>{{ icon('check', 15) }} PDF report</span></div>
+  </div>
+  <div class="hero-visual reveal" aria-label="Project thematic artwork">
+    <div class="image-frame"><img src="{{ url_for('static', filename='images/hero.jpg') }}" alt="{{ config.domain }} thematic artwork" width="1600" height="1000"></div>
+    <div class="visual-scan"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+    <svg class="hero-routes" viewBox="0 0 600 400" fill="none" aria-hidden="true"><path d="M-20 310C120 310 110 90 260 90s140 220 360 220"/><path d="M-20 340C150 340 160 140 280 140s160 180 340 180"/><circle cx="260" cy="90" r="5"/><circle cx="280" cy="140" r="5"/></svg>
+    <div class="floating-card floating-card-a"><span class="floating-icon">{{ icon(config.icon, 21) }}</span><div><small>LIVE WORKFLOW</small><strong>10 signals → 1 insight</strong></div></div>
+    <div class="floating-card floating-card-b"><small>MODEL</small><strong>{{ config.model.label }}</strong><span class="mini-bars"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="visual-caption"><span>FIG. {{ '%02d'|format(config.index) }}</span><span>SYNTHETIC / LOCAL / INTERACTIVE</span></div>
+  </div>
+  <div class="hero-scroll">SCROLL TO EXPLORE <span></span></div>
+</section>
+
+<section class="signal-strip" aria-label="Project facts">
+  <div><strong>10</strong><span>dynamic input dropdowns</span></div><div><strong>10</strong><span>visible processing stages</span></div><div><strong>{{ summary.rows }}</strong><span>synthetic training rows</span></div><div><strong>100%</strong><span>local data processing</span></div>
+</section>
+
+<section class="section section-signals" id="experience">
+  <div class="section-heading reveal"><div><p class="eyebrow">01 / THE SIGNAL DECK</p><h2>Ten inputs. One clear picture.</h2></div><p>Every dropdown is generated from your uploaded CSV schema. The bundled dataset starts with these domain-specific signals; your own column names can replace them.</p></div>
+  <div class="signal-grid">
+    {% for feature in config.features %}<article class="signal-card reveal" style="--delay: {{ loop.index0 * 45 }}ms"><div class="signal-number">{{ '%02d'|format(loop.index) }}</div><div class="signal-icon">{{ icon(config.icon, 20) }}</div><h3>{{ feature.label }}</h3><p>{{ feature.description }}</p><span class="signal-unit">{{ feature.name }} · {{ feature.unit }}</span></article>{% endfor %}
+  </div>
+</section>
+
+<section class="section section-workflow" id="workflow">
+  <div class="section-heading reveal"><div><p class="eyebrow">02 / FROM FILE TO FORESIGHT</p><h2>A complete lab, not a glimpse.</h2></div><p>Nothing is hidden behind a demo button. Each stage below is connected to actual server-side work and can be reproduced from the included tests.</p></div>
+  <div class="workflow-layout">
+    <div class="workflow-steps">
+      <article class="workflow-step reveal"><span>01</span><div><h3>Upload & inspect</h3><p>Drop a CSV or the included ZIP. Secure extraction, schema profiling and a data preview happen on your local server.</p></div></article>
+      <article class="workflow-step reveal"><span>02</span><div><h3>Map your ten signals</h3><p>Choose ten different columns and a target. Numeric and categorical values are supported with dynamic input controls.</p></div></article>
+      <article class="workflow-step reveal"><span>03</span><div><h3>Train & validate</h3><p>Imputation, scaling/encoding, three domain interactions, a 78/22 holdout and 3-fold cross-validation run in Python.</p></div></article>
+      <article class="workflow-step reveal"><span>04</span><div><h3>Keep the evidence</h3><p>Get a prediction, metrics, confusion matrix or error measures, a joblib model, SQLite history and a ReportLab PDF.</p></div></article>
+    </div>
+    <div class="processing-preview reveal"><div class="preview-top"><span class="status-dot"></span> PROCESSING CONSOLE <small>LIVE STAGE TELEMETRY</small></div><div class="preview-stages">{% for stage in config.stages %}<div class="preview-stage"><span class="stage-index">{{ '%02d'|format(loop.index) }}</span><span class="stage-line"></span><div><strong>{{ stage }}</strong><small>{% if loop.index == 7 %}model.fit() + cross_val_score(){% elif loop.index == 10 %}INSERT INTO predictions{% elif loop.index == 1 %}SHA-256 + safe extraction{% else %}server-side verification{% endif %}</small></div><span class="stage-state">{{ icon('check', 13) }}</span></div>{% endfor %}</div><div class="preview-footer"><span></span><span></span><span></span><small>ANIMATION REFLECTS ACTUAL JOB STATE</small></div></div>
+  </div>
+</section>
+
+<section class="section section-model" id="technology">
+  <div class="model-panel reveal"><div class="model-orbit">{{ icon('brain', 44) }}</div><p class="eyebrow">03 / UNDER THE HOOD</p><h2>{{ config.model.label }}</h2><p>{{ config.model.task|capitalize }} task · {{ 'deep feedforward neural network' if config.model.deep else 'interpretable ensemble pipeline' }} · deterministic local training</p><div class="model-tags"><span>NumPy</span><span>pandas</span><span>scikit-learn</span><span>Flask</span><span>SQLite</span><span>ReportLab</span></div></div>
+  <div class="model-details reveal"><div><span>Target</span><strong>{{ config.target.label }}</strong><small>{{ config.target.name }} · {{ config.target.kind }}</small></div><div><span>Validation</span><strong>Holdout + 3-fold CV</strong><small>Metrics are calculated, never hardcoded</small></div><div><span>Data boundary</span><strong>Synthetic by design</strong><small>No real-world safety claim</small></div></div>
+</section>
+
+<section class="section section-cta"><div class="cta-card reveal"><div><p class="eyebrow">YOUR LOCAL LAB IS READY</p><h2>Turn ten signals into your next insight.</h2><p>Start with the included dataset or bring your own CSV. Your files and results stay on this machine.</p></div><a class="button button-primary" href="{{ url_for('studio') }}">Open upload studio {{ icon('arrow', 18) }}</a></div></section>
+{% endblock %}

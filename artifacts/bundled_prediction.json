@@ -1,0 +1,18 @@
+{
+  "raw": 1,
+  "label": "Outbreak likely",
+  "class": "1",
+  "probabilities": [
+    {
+      "class": "0",
+      "label": "Lower outbreak pattern",
+      "probability": 0.011822967388031902
+    },
+    {
+      "class": "1",
+      "label": "Outbreak likely",
+      "probability": 0.9881770326119681
+    }
+  ],
+  "confidence": 0.9881770326119681
+}

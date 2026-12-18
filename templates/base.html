@@ -1,0 +1,56 @@
+{% from 'macros.html' import icon with context %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ config.colors.bg }}">
+  <meta name="description" content="{{ config.title }} — local Flask and machine-learning demonstration">
+  <title>{% block title %}{{ config.short }}{% endblock %} · {{ config.short }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body data-layout="{{ config.layout }}" data-project="{{ config.slug }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="cinematic-intro" id="cinematicIntro" aria-label="Project title opening">
+    <div class="intro-grid"></div><div class="intro-glow"></div>
+    <div class="intro-content">
+      <div class="intro-brand">{{ icon(config.icon, 34) }} <span>{{ config.short }} / LOCAL AI EXPERIENCE</span></div>
+      <p class="eyebrow">A cinematic intelligence study · Project {{ '%02d'|format(config.index) }}</p>
+      <h1>{{ config.title }}</h1>
+      <div class="intro-rule"><span></span></div>
+      <p class="intro-tagline">{{ config.tagline }}</p>
+      <button class="intro-skip" type="button" data-skip-intro>Skip opening {{ icon('arrow', 16) }}</button>
+    </div>
+    <div class="intro-counter">10 SIGNALS <span>·</span> 10 STAGES <span>·</span> ONE LOCAL SERVER</div>
+  </div>
+  <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="{{ config.short }} home">
+        <span class="brand-mark">{{ icon(config.icon, 25) }}</span>
+        <span><strong>{{ config.short }}</strong><small>{{ config.domain }}</small></span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">{{ icon('menu', 22) }}</button>
+      <nav class="main-nav" data-nav aria-label="Main navigation">
+        <a href="{{ url_for('home') }}">Overview</a>
+        <a href="{{ url_for('studio') }}">Launch studio</a>
+        <a href="{{ url_for('history') }}">Local history</a>
+        <a class="nav-cta" href="{{ url_for('studio') }}">Start prediction {{ icon('arrow', 15) }}</a>
+      </nav>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="flash-stack" aria-live="polite">{% for category, message in messages %}<div class="flash flash-{{ category }}">{{ icon('close' if category == 'error' else 'check', 17) }}<span>{{ message }}</span></div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    <main id="main-content">{% block content %}{% endblock %}</main>
+    <footer class="site-footer">
+      <div class="footer-brand">{{ icon(config.icon, 22) }}<strong>{{ config.short }}</strong><span>Python · Flask · NumPy · pandas · scikit-learn · SQLite</span></div>
+      <p>{{ config.disclaimer }}</p>
+      <div class="footer-meta"><span>LOCAL SERVER · NO CLOUD API</span><span>SYNTHETIC DEMO DATA</span><span>v{{ config.version }}</span></div>
+    </footer>
+  </div>
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

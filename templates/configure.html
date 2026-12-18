@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon with context %}
+{% block title %}Configure ten signals{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero"><div><p class="eyebrow">STUDIO / STEP 02</p><h1>Map your ten signals.</h1><p>Dataset accepted: <strong>{{ dataset.original_name }}</strong> · {{ dataset.row_count }} rows. Every dropdown below is populated from this file's actual columns.</p></div><div class="page-hero-icon">{{ icon('network', 42) }}</div></section>
+<form method="post" action="{{ url_for('train') }}" enctype="multipart/form-data" class="configure-form" data-configure-form>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="dataset_id" value="{{ dataset.id }}">
+  <section class="panel config-panel"><div class="panel-heading"><span class="step-badge">A</span><div><h2>Your scenario identity</h2><p>These details are stored with the local SQL result and printed in the PDF.</p></div></div><div class="identity-grid"><label><span>Your name / reference</span><input type="text" name="user_name" maxlength="120" placeholder="e.g. Student demo / Field team A" autocomplete="name"></label><label><span>Site, zone or scenario</span><input type="text" name="site_label" maxlength="160" placeholder="e.g. North reservoir / Week 12"></label></div></section>
+  <section class="panel config-panel"><div class="panel-heading"><span class="step-badge">B</span><div><h2>Ten feature dropdowns</h2><p>Select ten different columns. The target is separate and cannot be reused as an input.</p></div><span class="count-badge">10 / 10 REQUIRED</span></div>
+    <div class="feature-select-grid">
+      {% for name in default_features %}<div class="feature-select-card"><div class="feature-select-top"><span class="feature-number">{{ '%02d'|format(loop.index) }}</span><label for="feature_{{ loop.index }}" data-feature-label>{{ config.features[loop.index0].label }}</label></div><select id="feature_{{ loop.index }}" name="feature_{{ loop.index }}" class="feature-select" data-feature-index="{{ loop.index }}" required>{% for column in columns %}<option value="{{ column }}" {% if column == name %}selected{% endif %}>{{ column }}</option>{% endfor %}</select><small class="column-help" data-column-help>{{ metadata[name].dtype }} · {{ metadata[name].unique }} unique · {{ metadata[name].missing }} missing</small></div>{% endfor %}
+    </div>
+    <div class="target-row"><label for="target"><span class="feature-number">Y</span><span><strong>Target / prediction label</strong><small>Choose the column the model should learn.</small></span></label><select id="target" name="target" class="target-select" required>{% for column in columns %}<option value="{{ column }}" {% if column == default_target %}selected{% endif %}>{{ column }}</option>{% endfor %}</select></div>
+  </section>
+  <section class="panel config-panel"><div class="panel-heading"><span class="step-badge">C</span><div><h2>Values for this prediction</h2><p>These controls follow your selected columns. Numeric fields accept decimals; categorical fields use observed values.</p></div></div>
+    <div class="value-grid">
+      {% for name in default_features %}<div class="value-field" data-value-field="{{ loop.index }}"><label for="value_{{ loop.index }}" data-value-label>{{ config.features[loop.index0].label }} <small>{{ name }}</small></label>{% if metadata[name].numeric %}<input id="value_{{ loop.index }}" name="value_{{ loop.index }}" type="number" step="any" value="{{ initial_values[name] }}" data-value-input required>{% else %}<select id="value_{{ loop.index }}" name="value_{{ loop.index }}" data-value-input required>{% for option in metadata[name]['values'] %}<option value="{{ option }}" {% if option == initial_values[name]|string %}selected{% endif %}>{{ option }}</option>{% endfor %}</select>{% endif %}<small data-value-help>{{ metadata[name].unit if metadata[name].unit is defined else config.features[loop.index0].unit }}</small></div>{% endfor %}
+    </div>
+    {% if config.multimodal %}<div class="multimodal-upload"><div><span class="step-badge">IMG</span><strong>Optional satellite image override</strong><p>Choose a PNG/JPEG tile. Pillow + NumPy extract brightness, vegetation and thermal features, then fuse them with the tabular signals. This is feature-level multimodal fusion, not an end-to-end CNN.</p></div><input type="file" name="satellite_image" accept=".png,.jpg,.jpeg"></div>{% endif %}
+  </section>
+  <div class="train-dock"><div><span class="status-dot"></span><strong>Ready for real local training</strong><small>78% train / 22% holdout · 3-fold CV · SQLite commit</small></div><button class="button button-primary" type="submit">Train & predict {{ icon('arrow', 18) }}</button></div>
+</form>
+<script id="column-metadata" type="application/json">{{ metadata|tojson }}</script>
+<script id="initial-values" type="application/json">{{ initial_values|tojson }}</script>
+<script id="feature-catalog" type="application/json">{{ config.features|tojson }}</script>
+{% endblock %}
